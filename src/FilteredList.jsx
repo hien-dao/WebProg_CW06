@@ -1,5 +1,4 @@
 import React, { Component } from 'react';
-import { DropdownButton, Dropdown } from 'react-bootstrap';
 
 class FilteredList extends Component {
     constructor(props) {
@@ -13,20 +12,21 @@ class FilteredList extends Component {
 
     onSearch = (event) => {
         this.setState({
-            search: event.target.value.trim().toLowerCase()
+            search: event.target.value
         });
     }
 
-    onFilter = (eventKey) => {
+    onFilter = (event) => {
         this.setState({
-            type: eventKey
+            type: event.target.value
         });
     }
 
     filterItem = (item) => {
+        const search = this.state.search.trim().toLowerCase();
         const matchesSearch = item.name
             .toLowerCase()
-            .includes(this.state.search);
+            .includes(search);
 
         const matchesType = this.state.type === "All"
             || item.type === this.state.type;
@@ -44,24 +44,26 @@ class FilteredList extends Component {
                 <input
                     type="text"
                     placeholder="Search produce..."
+                    aria-label="Search produce"
+                    value={this.state.search}
                     onChange={this.onSearch}
                 />
 
-                <DropdownButton
+                <label htmlFor="produce-type">Filter by category</label>
+                <select
                     id="produce-type"
-                    title="Filter"
-                    onSelect={this.onFilter}
+                    aria-label="Filter by category"
+                    value={this.state.type}
+                    onChange={this.onFilter}
                 >
-                    <Dropdown.Item eventKey="All">All</Dropdown.Item>
-                    <Dropdown.Item eventKey="Fruit">Fruit</Dropdown.Item>
-                    <Dropdown.Item eventKey="Vegetable">
-                        Vegetables
-                    </Dropdown.Item>
-                </DropdownButton>
+                    <option value="All">All</option>
+                    <option value="Fruit">Fruit</option>
+                    <option value="Vegetable">Vegetables</option>
+                </select>
 
-                <ul>
-                    {filteredItems.map((item, index) => (
-                        <li key={index}>
+                <ul aria-label="Produce results">
+                    {filteredItems.map((item) => (
+                        <li key={item.name}>
                             {item.name} - {item.type}
                         </li>
                     ))}
