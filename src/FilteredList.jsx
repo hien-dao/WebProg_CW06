@@ -1,4 +1,5 @@
 import React, { Component } from 'react';
+import './FilteredList.css';
 
 class FilteredList extends Component {
     constructor(props) {
@@ -39,35 +40,53 @@ class FilteredList extends Component {
 
         return (
             <div className="filtered-list">
-                <h2>Produce List</h2>
+                <div className="filtered-list__heading">
+                    <h2>Filtered List</h2>
+                </div>
 
-                <input
-                    type="text"
-                    placeholder="Search produce..."
-                    aria-label="Search produce"
-                    value={this.state.search}
-                    onChange={this.onSearch}
-                />
+                <div className="filtered-list__controls">
+                    <div className="filtered-list__field">
+                        <label htmlFor="produce-search">Search by name</label>
+                        <input
+                            id="produce-search"
+                            type="text"
+                            placeholder="Search “carrot”"
+                            aria-label="Search produce"
+                            value={this.state.search}
+                            onChange={this.onSearch}
+                        />
+                    </div>
 
-                <label htmlFor="produce-type">Filter by category</label>
-                <select
-                    id="produce-type"
-                    aria-label="Filter by category"
-                    value={this.state.type}
-                    onChange={this.onFilter}
-                >
-                    <option value="All">All</option>
-                    <option value="Fruit">Fruit</option>
-                    <option value="Vegetable">Vegetables</option>
-                </select>
+                    <div className="filtered-list__field">
+                        <label htmlFor="produce-type">Filter by category</label>
+                        <select
+                            id="produce-type"
+                            aria-label="Filter by category"
+                            value={this.state.type}
+                            onChange={this.onFilter}
+                        >
+                            <option value="All">All</option>
+                            <option value="Fruit">Fruit</option>
+                            <option value="Vegetable">Vegetables</option>
+                        </select>
+                    </div>
+                </div>
 
-                <ul aria-label="Produce results">
+                <ul className="filtered-list__items" aria-label="Produce results">
                     {filteredItems.map((item) => (
-                        <li key={item.name}>
+                        <li
+                            className={`filtered-list__item filtered-list__item--${item.type.toLowerCase()}`}
+                            key={item.name}
+                        >
                             {item.name} - {item.type}
                         </li>
                     ))}
                 </ul>
+                {filteredItems.length === 0 && (
+                    <p className="filtered-list__empty" role="status">
+                        No matches found. 
+                    </p>
+                )}
             </div>
         );
     }
