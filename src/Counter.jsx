@@ -1,4 +1,5 @@
 import React, { Component } from 'react';
+import './Counter.css';
 
 class Counter extends Component {
     constructor(props) {
@@ -18,8 +19,8 @@ class Counter extends Component {
     render() {
         return (
             <div className="counter">
-                <p>{this.state.count}</p>
-                <button onClick={this.incrementCount}>
+                <p className="counter__value">{this.state.count}</p>
+                <button className="counter__button" onClick={this.incrementCount}>
                     Increment
                 </button>
             </div>
